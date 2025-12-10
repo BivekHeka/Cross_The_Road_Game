@@ -1,26 +1,19 @@
 from turtle import Turtle , Screen
 from player import Player
-from car_manager import Car_manager
+from car_manager import CarManager
 from scoreboard import Scoreboard
 import time
 
 screen = Screen()
-screen.setup(width=800 , height= 600)
-screen.bgcolor("black")
+screen.setup(width=600 , height= 600)
 screen.tracer(0)
 
 player = Player()
-car_manager = Car_manager()
+car_manager = CarManager()
 scoreboard = Scoreboard()
-
 
 screen.listen()
 screen.onkey(player.go_up, "Up")
-screen.onkey(player.go_down,"Down")
-
-# car_manager.create_car()   # sometimes create new car
-# car_manager.move_cars()    # move all existing cars
-
 
 game_is_on = True
 
@@ -28,14 +21,21 @@ while game_is_on:
     time.sleep(0.1)
     screen.update()
 
-    # for car in car_manager.all_cars:
-    #     if player.distance(car) < 20:
-    #         scoreboard.game_over()
-    #         game_is_on = False
+    car_manager.create_car()
+    car_manager.move_cars()
 
-    #     if player.has_reached_finish():
-    #         player.go_to_start()
-    #         car_manager.level_up_speed()
-    #         scoreboard.increase_level()
+    #DETECT COLLISION WITH CAR
+    for car in car_manager.all_cars:
+        if car.distance(player) < 20:
+            scoreboard.game_over()
+            game_is_on = False
+
+
+
+    #DETECT SUCCESSFUL CROSSING
+        if player.is_at_finish_line():
+            player.go_to_start()
+            car_manager.level_up()
+            scoreboard.increase_level()
 
 screen.exitonclick()
